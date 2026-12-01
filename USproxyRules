@@ -1,9 +1,6 @@
 # 最后更新时间: 2026-11-23 12:03:57 (北京时间)
 # 从Surge自动标准化
 # 原始文件: USproxyRules
-PROCESS-NAME,Claude
-PROCESS-NAME,Claude code
-PROCESS-NAME,claude
 DOMAIN-SUFFIX,fbsbx.com
 DOMAIN-SUFFIX,linkedin.com
 DOMAIN-SUFFIX,crashlytics.com
@@ -54,10 +51,6 @@ DOMAIN-SUFFIX,openaimerge.com
 DOMAIN-SUFFIX,ct.sendgrid.net
 DOMAIN-SUFFIX,ingest.sentry.io
 DOMAIN,challenges.cloudflare.com
-DOMAIN-SUFFIX,anthropic.ai
-DOMAIN-SUFFIX,anthropic.com
-DOMAIN-SUFFIX,claudeusercontent.com
-DOMAIN-KEYWORD,claude
 DOMAIN-SUFFIX,cursor.com
 DOMAIN-SUFFIX,cursor.sh
 DOMAIN-SUFFIX,cursor-cdn.com
