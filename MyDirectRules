@@ -1,7 +1,7 @@
-# 最后更新时间: 2026-12-01 17:39:49 (北京时间)
+# 最后更新时间: 2026-12-27 22:45:28 (北京时间)
 # 从Surge自动标准化
 # 原始文件: MyDirectRules
-liusc6.cn
+DOMAIN-SUFFIX,liusc6.cn
 DOMAIN-SUFFIX,baidu.com
 DOMAIN-SUFFIX,djicdn.com
 DOMAIN-SUFFIX,dji.com
