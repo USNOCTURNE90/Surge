@@ -71,6 +71,8 @@ def normalize(line: str):
         return None
     if line.startswith('- '):
         line = line[2:].strip()
+    if line.startswith('#') or re.match(r'^(?:PROCESS-NAME|DOMAIN-SUFFIX),\s*#', line):
+        return None
     if ' #' in line:
         line = line.split(' #', 1)[0].strip()
     if not line:
@@ -207,7 +209,7 @@ for p in Path('.').iterdir():
         '# 从Surge自动同步\n'
         f'# 原始文件: {p.name}\n'
         'rules:\n'
-        + '\n'.join(f'  - {rule}' for rule in rules)
+        + '\n'.join(f'  - {rule}' for rule in rules if not rule.startswith('#'))
         + '\n'
     )
 
