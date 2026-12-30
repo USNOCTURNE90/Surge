@@ -78,6 +78,11 @@ def normalize(line: str):
     # 已有合法前缀，原样保留
     if line.startswith(RULE_PREFIXES):
         return line
+
+    # Windows 可执行文件名也含有点号，先于域名判断。
+    if line.lower().endswith('.exe'):
+        return f'PROCESS-NAME,{line}'
+
     # 含中文且无合法前缀，原样保留，不加前缀
     if has_chinese(line):
         return line
