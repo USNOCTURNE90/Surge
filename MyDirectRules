@@ -1,5 +1,5 @@
-# 最后更新时间: 2026-12-28 12:03:55 (北京时间)
-# 从Surge自动标准化
+# 最后更新时间: 2026-12-30 16:30:35 (北京时间)
+# 从Clash自动同步
 # 原始文件: MyDirectRules
 DOMAIN-SUFFIX,liusc6.cn
 DOMAIN-SUFFIX,baidu.com
@@ -190,16 +190,16 @@ IP-CIDR,103.36.24.14/32
 PROCESS-NAME,AND,((PROTOCOL,UDP),(DEST-PORT,10000-20000))
 PROCESS-NAME,com.eagleyun.sase.helper
 PROCESS-NAME,GameViewerServer.exe
-# 从 iPhone 单条直连规则迁入
+PROCESS-NAME,# 从 iPhone 单条直连规则迁入
 DOMAIN-SUFFIX,dbankcdn.com
 DOMAIN-SUFFIX,huawei.com
 DOMAIN-SUFFIX,dbankcloud.com
 DOMAIN-SUFFIX,feishu.cn
 DOMAIN-SUFFIX,zijieapi.com
-# 网易爆米花：截图中误走代理的请求
+PROCESS-NAME,# 网易爆米花：截图中误走代理的请求
 DOMAIN-SUFFIX,netease.com
 DOMAIN-SUFFIX,yunmove.com
-# 剪映（VideoFusion / CapCut 国内版）：客户端与素材、特效、AI 模型包下载
+PROCESS-NAME,# 剪映（VideoFusion / CapCut 国内版）：客户端与素材、特效、AI 模型包下载
 DOMAIN-SUFFIX,vlabstatic.com
 DOMAIN-SUFFIX,bytedance.com
 DOMAIN-SUFFIX,bytedance.net
@@ -220,3 +220,9 @@ DOMAIN-SUFFIX,volces.com
 DOMAIN-SUFFIX,volcengine.com
 PROCESS-NAME,VideoFusion-macOS
 PROCESS-NAME,JianyingPro
+DOMAIN-SUFFIX,NMRiH2-Win64-Shipping.exe
+DOMAIN-SUFFIX,cod.exe
+DOMAIN-SUFFIX,GoWEDay-Steam.exe
+DOMAIN-SUFFIX,WARNO.exe
+DOMAIN-SUFFIX,KFGame.exe
+DOMAIN-SUFFIX,contagion.exe
