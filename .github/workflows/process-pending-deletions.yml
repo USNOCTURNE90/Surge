@@ -2,21 +2,24 @@ name: Process Pending Deletions
 
 on:
   schedule:
-    - cron: '*/1 * * * *'
+    - cron: '*/5 * * * *'
   workflow_dispatch:
 
 jobs:
   process:
+    concurrency: rules-deletions
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
         with:
+          ref: ${{ github.ref_name }}
           token: ${{ secrets.PAT }}
       - uses: actions/setup-python@v5
         with:
           python-version: '3.11'
       - name: Process pending deletions
         env:
+          PYTHONDONTWRITEBYTECODE: '1'
           TARGET_REPO: USNOCTURNE90/Clash
           TARGET_BRANCH: main
           GITHUB_TOKEN: ${{ secrets.PAT }}
