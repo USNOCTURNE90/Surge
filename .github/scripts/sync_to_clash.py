@@ -15,6 +15,7 @@ RULE_PREFIXES = (
     'IP-CIDR6,',
     'IP-ASN,',
     'PROCESS-NAME,',
+    'AND,',
 )
 
 EXCLUDED_SUFFIXES = {'.py', '.yml', '.yaml', '.json', '.md'}
@@ -57,6 +58,14 @@ def should_ignore_header(line: str) -> bool:
 
 def has_chinese(s: str) -> bool:
     return bool(re.search(r'[\u4e00-\u9fff]', s))
+
+def udp_port_rule(line, *, clash):
+    match = re.fullmatch(r'AND,\(\((?:PROTOCOL|NETWORK),UDP\),\(DE?ST-PORT,(\d+-\d+)\)\)', line, re.I)
+    if not match:
+        return line
+    proto, port = ('NETWORK', 'DST-PORT') if clash else ('PROTOCOL', 'DEST-PORT')
+    return f'AND,(({proto},UDP),({port},{match.group(1)}))'
+
 
 def normalize(line: str):
     line = line.strip()
@@ -186,7 +195,7 @@ for p in Path('.').iterdir():
         f'# 最后更新时间: {now_str()}\n'
         '# 从Surge自动标准化\n'
         f'# 原始文件: {p.name}\n'
-        + '\n'.join(rules)
+        + '\n'.join(udp_port_rule(rule, clash=False) for rule in rules)
         + '\n'
     )
 
@@ -209,7 +218,7 @@ for p in Path('.').iterdir():
         '# 从Surge自动同步\n'
         f'# 原始文件: {p.name}\n'
         'rules:\n'
-        + '\n'.join(f'  - {rule}' for rule in rules if not rule.startswith('#'))
+        + '\n'.join(f'  - {udp_port_rule(rule, clash=True)}' for rule in rules if not rule.startswith('#'))
         + '\n'
     )
 
